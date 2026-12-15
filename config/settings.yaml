@@ -1,0 +1,131 @@
+# Europa. Volver a verificar con la wiki oficial y el parche actual.
+# Origen y justificación de los supuestos en README.md.
+api:
+  base_url: https://europe.albion-online-data.com/api/v2/stats
+  user_agent: "AlbionAnalyst/0.1 (Windows; personal market research)"
+  max_url: 3800
+  batch_size: 25
+  interval_seconds: 1.1
+  cache_seconds: 60
+  timeout: 30
+  attempts: 4
+cities: [Bridgewatch, Fort Sterling, Lymhurst, Martlock, Thetford, Caerleon, Brecilien, Black Market]
+collection:
+  # Muestra inicial para probar las cinco cadenas y el ejemplo T4.3.
+  items:
+    - T3_LEATHER
+    - T4_HIDE
+    - T4_LEATHER
+    - T5_HIDE
+    - T5_LEATHER
+    - T3_CLOTH
+    - T4_FIBER
+    - T4_CLOTH
+    - T3_METALBAR
+    - T4_ORE
+    - T4_METALBAR
+    - T3_PLANKS
+    - T4_WOOD
+    - T4_PLANKS
+    - T3_STONEBLOCK
+    - T4_ROCK
+    - T4_STONEBLOCK
+    - T4_ARMOR_LEATHER_SET1
+    - T4_HEAD_LEATHER_SET1
+    - T4_SHOES_LEATHER_SET1
+    - T4_ARMOR_CLOTH_SET1
+    - T4_ARMOR_PLATE_SET1
+    - T4_BAG
+    - T4_CAPE
+    - T4_MAIN_SWORD
+    - T4_HIDE_LEVEL1@1
+    - T4_HIDE_LEVEL2@2
+    - T4_HIDE_LEVEL3@3
+    - T4_LEATHER_LEVEL1@1
+    - T4_LEATHER_LEVEL2@2
+    - T4_LEATHER_LEVEL3@3
+    - T4_ARMOR_LEATHER_SET1@1
+    - T4_ARMOR_LEATHER_SET1@2
+    - T4_ARMOR_LEATHER_SET1@3
+    - T4_RUNE
+    - T4_SOUL
+    - T4_RELIC
+  qualities: [1]
+  fresh_hours: 12
+  interval_minutes: 30
+catalog:
+  base_url: https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master
+  # Correcciones por ID antes de insertar, incluido recipes por tipo.
+  overrides: {}
+categories:
+  leather: Refinado de cuero
+  cloth: Refinado de tela
+  metalbar: Refinado de metal
+  planks: Refinado de madera
+  stoneblock: Refinado de piedra
+  bag: Bolsas
+  cape: Capas
+  leather_helmet: Capuchas de cuero
+  leather_armor: Chaquetas de cuero
+  leather_shoes: Calzado de cuero
+  cloth_helmet: Capuchas de tela
+  cloth_armor: Túnicas de tela
+  cloth_shoes: Sandalias de tela
+  plate_helmet: Cascos de placas
+  plate_armor: Armaduras de placas
+  plate_shoes: Botas de placas
+  offhand: Mano secundaria
+  arcanestaff: Bastones arcanos
+  axe: Hachas
+  bow: Arcos
+  crossbow: Ballestas
+  cursestaff: Bastones malditos
+  dagger: Dagas
+  firestaff: Bastones de fuego
+  froststaff: Bastones de escarcha
+  hammer: Martillos
+  holystaff: Bastones sagrados
+  knuckles: Guantes de guerra
+  mace: Mazas
+  naturestaff: Bastones de naturaleza
+  quarterstaff: Bastones de combate
+  spear: Lanzas
+  sword: Espadas
+economy:
+  taxes: {premium: 0.04, normal: 0.08, listing: 0.025}
+  production:
+    base: 0.18
+    focus: 0.59
+    local_refine: 0.40
+    local_craft: 0.15
+    specialty:
+      Thetford: [metalbar, mace, naturestaff, firestaff, leather_armor, cloth_helmet]
+      Lymhurst: [cloth, sword, bow, arcanestaff, leather_helmet, leather_shoes]
+      Bridgewatch: [stoneblock, crossbow, dagger, cursestaff, plate_armor, cloth_shoes]
+      Martlock: [leather, axe, quarterstaff, froststaff, plate_shoes, offhand]
+      Fort Sterling: [planks, hammer, spear, holystaff, plate_helmet, cloth_armor]
+      Caerleon: [knuckles]
+      Brecilien: [cape, bag]
+  focus:
+    half_cost: 10000
+    mastery: 30
+    specialization: 280
+    special: {bag: 340, cape: 370}
+    min_tier: 4
+  station:
+    nutrition: 0.1125
+    exempt_through: 2
+    # Tarifa de ejemplo por 100 de nutrición, sustituir en la interfaz.
+    default_rate: 500
+  # Decisiones del analista, no parámetros oficiales ni probabilidades.
+  risk:
+    dangerous: [Caerleon, Brecilien]
+    reserve: {bajo: 0.20, medio: 0.12, alto: 0.06}
+    age_discount: 0.03
+    median_factor: 3
+    history_days: 14
+    min_days: 3
+    max_gap_days: 3
+  trip_minutes: 15
+  work_minutes: 5
+  qualities: {1: Normal, 2: Buena, 3: Sobresaliente, 4: Excelente, 5: Obra maestra}

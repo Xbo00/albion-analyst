@@ -1,0 +1,1 @@
+"""Preferencias locales del jugador."""

@@ -1,0 +1,17 @@
+/.venv*/
+/data/
+/.env
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.sqlite3*
+*.sqlite
+*.db
+perfil.json
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+*.log
+/.ruff_cache/
+/entregas/

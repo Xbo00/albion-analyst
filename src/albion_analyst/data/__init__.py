@@ -1,0 +1,1 @@
+"""Ingesta y persistencia local."""
