@@ -92,24 +92,30 @@ def _actions(db: sqlite3.Connection, items: list[str] | None) -> None:
     full = a.button("Descargar historial y capturar", disabled=not items, type="primary")
     latest = b.button("Actualizar precios y últimos días", disabled=not items)
     if (full or latest) and items:
-        lock = _lock()
-        if not lock.acquire(blocking=False):
-            st.warning("Ya hay una actualización en curso.")
-            return
-        try:
-            with st.spinner("Consultando Europa y guardando en SQLite…"):
-                if not db.execute("SELECT 1 FROM recipes LIMIT 1").fetchone():
-                    load_catalog(db)
-                if full:
-                    backfill(db, days, items)
-                result = collect(db, items)
-            st.success(f"Captura terminada. Filas de precios procesadas · {result['price_snapshots']}")
-            st.cache_data.clear()
-        except Exception as exc:
-            st.error(f"Actualización incompleta ({type(exc).__name__}). Comprueba la red, el catálogo "
-                     "y data/collector.log. Las páginas ya guardadas se conservan.")
-        finally:
-            lock.release()
+        capture_selection(db, items, days if full else None, install_catalog=True)
+
+
+def capture_selection(db: sqlite3.Connection, items: list[str], days: int | None,
+                      qualities: list[int] | None = None, *, install_catalog: bool = False) -> None:
+    """Comparte el bloqueo y las actualizaciones manuales con la página de mercado."""
+    lock = _lock()
+    if not lock.acquire(blocking=False):
+        st.warning("Ya hay una actualización en curso.")
+        return
+    try:
+        with st.spinner("Consultando Europa y guardando en SQLite…"):
+            if install_catalog and not db.execute("SELECT 1 FROM recipes LIMIT 1").fetchone():
+                load_catalog(db)
+            if days is not None:
+                backfill(db, days, items, qualities=qualities)
+            result = collect(db, items, qualities=qualities)
+        st.success(f"Captura terminada. Filas de precios procesadas · {result['price_snapshots']}")
+    except Exception as exc:
+        st.error(f"Actualización incompleta ({type(exc).__name__}). Comprueba la red, el catálogo "
+                 "y data/collector.log. Las páginas ya guardadas se conservan.")
+    finally:
+        st.cache_data.clear()
+        lock.release()
 
 
 def render(db: sqlite3.Connection, age: float | None = None) -> None:
@@ -149,7 +155,8 @@ def render(db: sqlite3.Connection, age: float | None = None) -> None:
         hours = age if age is not None else DEFAULTS["fresh_hours"]
         rows = freshness(db, items=items, max_age_hours=hours)
         st.subheader(f"Antigüedad por oferta · máximo {hours:g} h")
-        st.caption("Se utiliza la hora de observación de cada precio. Una captura nueva puede contener datos antiguos.")
+        st.caption("Este informe mide solo la edad de las ofertas. Una captura nueva puede contener datos antiguos. "
+                   "En Mercado por ciudad y objeto puedes ver también las anomalías y el contraste histórico.")
         labels = ["Objeto", "Ciudad", "Calidad", "Venta mínima", "Fecha venta UTC",
                   "Compra máxima", "Fecha compra UTC"]
         st.dataframe([dict(zip(labels, row.values())) for row in rows], hide_index=True, width="stretch")

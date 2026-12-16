@@ -103,12 +103,11 @@ y proceso y muestra hasta diez alternativas. No optimiza una cartera conjunta de
 lotes ni todas las combinaciones de cantidades. Si ya tienes un material, su valor
 se toma al coste de reponerlo. No se administra inventario.
 
-Para el volumen y el precio de referencia se usan las medianas de los días observados
-en los 14 días UTC anteriores. Se exigen al menos tres fechas y una de ellas debe
-ser de los tres últimos días. Los huecos no se cuentan como ventas nulas. Esto
-puede sobrevalorar productos que se venden muy poco. Se descartan los precios nulos,
-futuros, caducados o fuera de un tercio a tres veces la mediana. Un precio sin
-historial contrastable solo sirve para explorar descartes.
+La fase 3 unifica los [controles de calidad](fase-3.md) del panel y el optimizador.
+Se usan medianas de días observados en los 14 días UTC anteriores, con un mínimo
+de cuatro días válidos por defecto. Los huecos no se cuentan como ventas nulas.
+Esto puede sobrevalorar productos que se venden muy poco. Un precio sin historial
+contrastable solo sirve para explorar descartes.
 
 El índice de liquidez es `mínimo(1, volumen típico / unidades)`. Se aplica al beneficio
 positivo. Después se descuenta una reserva por antigüedad proporcional al desembolso
@@ -148,5 +147,5 @@ Puedes corregir también `item_value` por ID. Ejecuta `python scripts\catalog.py
 para aplicar el cambio desde caché o añade `--refresh` para descargar el volcado.
 Reinicia Streamlit después de editar el YAML. Los precios e historiales se conservan.
 
-El análisis robusto completo, el oro, las predicciones por objeto y la conversación
-quedan para las siguientes fases. No hay beneficios asegurados.
+Los modelos de oro, las predicciones por objeto y la conversación quedan para las
+siguientes fases. No hay beneficios asegurados.

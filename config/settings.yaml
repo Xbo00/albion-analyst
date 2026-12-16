@@ -129,3 +129,17 @@ economy:
   trip_minutes: 15
   work_minutes: 5
   qualities: {1: Normal, 2: Buena, 3: Sobresaliente, 4: Excelente, 5: Obra maestra}
+
+# Criterios estadísticos del analista para precios y volúmenes del mercado.
+# Se aplican sobre datos originales sin escribir correcciones en SQLite.
+quality:
+  window_daily: 14
+  window_hourly: 48
+  min_samples: 4
+  mad_multiplier: 4.0
+  price_min_factor: 1.5
+  price_max_factor: 3.0
+  volume_factor: 5.0
+  regime_points: 3
+  regime_factor: 1.25
+  max_inner_gap_days: 3

@@ -1,7 +1,7 @@
 # Analista de mercado de Albion Online · Europa
 
-Entrega acumulada de las fases 0, 1 y 2 para Windows 10 y 11 de 64 bits.
-Consulta datos públicos, guarda su historial en este ordenador y compara lotes de
+Entrega acumulada hasta la fase 3 para Windows 10 y 11 de 64 bits.
+Compara los precios de ocho mercados, guarda su historial en este ordenador y valora lotes de
 refinado, fabricación, mejora de equipo y transporte. No realiza acciones en el juego.
 El oro ya se recoge. Aún no hay señales de inversión, modelos ni chat.
 
@@ -54,6 +54,7 @@ cuando faltan precios o el perfil excluye los lotes.
 - [Plan, comprobación real y comandos de la fase 0](docs/fase-0.md)
 - [Instalación, recolector, Programador de tareas y errores de Windows](docs/fase-1.md)
 - [Perfil, cálculos, limitaciones y prueba práctica de la fase 2](docs/fase-2.md)
+- [Mercados, gráficos y controles de calidad de la fase 3](docs/fase-3.md)
 
 ## Uso diario
 
@@ -63,10 +64,13 @@ cuando faltan precios o el perfil excluye los lotes.
 2. Actualiza datos con **iniciar_recolector.bat** o usa la página de estado.
    Para programar el recolector consulta [la guía de Windows](docs/fase-1.md#recolección-periódica).
    En la aplicación también se puede activar APScheduler mientras el servidor siga abierto.
-3. En **Optimizador de producción** elige, por ejemplo, **Cuero y piel** y **Comparar todos**.
+3. En **Mercado por ciudad y objeto** busca una pieza o material, confirma el ID y elige
+   su calidad. **Actualizar este objeto** descarga la selección en los ocho mercados.
+   Consulta la diferencia después de impuestos y revisa las fechas de las dos ofertas.
+4. En **Optimizador de producción** elige, por ejemplo, **Cuero y piel** y **Comparar todos**.
    Ajusta los tiempos y la tarifa de cada estación. Examina tanto el cambio en plata como
    el valor de los materiales devueltos. Revisa las fechas e impuestos en el desglose.
-4. En **Transporte entre ciudades** compara un origen y un destino permitidos. Revisa el
+5. En **Transporte entre ciudades** compara un origen y un destino permitidos. Revisa el
    recorrido real y las cantidades disponibles antes de comprar. Una observación antigua
    o una venta escasa pueden invalidar el margen que muestra la tabla.
 
@@ -75,8 +79,9 @@ cuando faltan precios o el perfil excluye los lotes.
 - `config/settings.yaml` contiene la lista de seguimiento, las reglas y los supuestos.
 - `src/albion_analyst/data` contiene la migración inicial, el cliente y la recogida incremental.
 - `src/albion_analyst/game` reúne normalización de recetas, nombres, valoración y optimización.
+- `src/albion_analyst/analytics` prepara las series por ciudad y detecta anomalías e intervalos vacíos.
 - `src/albion_analyst/profile` valida y guarda perfiles, separados de la clave local.
-- `src/albion_analyst/ui` contiene las cuatro páginas de Streamlit.
+- `src/albion_analyst/ui` contiene las cinco páginas de Streamlit.
 - `scripts` incluye los comandos de catálogo, carga inicial y captura.
 - `tests` usa bases temporales y respuestas simuladas para las llamadas de red.
 
@@ -86,7 +91,7 @@ No compartas estos archivos. La aplicación no solicita contraseñas de Albion.
 
 ## Qué queda pendiente
 
-La fase 3 ampliará el panel por ciudad y la limpieza robusta. La fase 4 evaluará
+La fase 4 evaluará
 modelos de oro y costes mediante validación temporal. La fase 5 abordará intervalos
 por objeto y tiempo hasta objetivos. La fase 6 añadirá el asistente de solo lectura y
 la fase 7 revisará instalación y límites. No hay entrenamiento que ejecutar todavía.

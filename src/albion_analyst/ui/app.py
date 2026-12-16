@@ -9,7 +9,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from albion_analyst.data.db import connect
 from albion_analyst.profile.storage import get_active
-from albion_analyst.ui import optimizer_page, profile_page, status_page
+from albion_analyst.ui import market_page, optimizer_page, profile_page, status_page
 
 
 def main() -> None:
@@ -18,18 +18,20 @@ def main() -> None:
         st.sidebar.title("Albion · Europa")
         st.sidebar.caption("Mercado colaborativo en plata")
         p = get_active(db)
-        sections = ["Mi perfil", "Optimizador de producción", "Transporte entre ciudades",
-                    "Estado y calidad de los datos"]
+        sections = ["Mi perfil", "Mercado por ciudad y objeto", "Optimizador de producción",
+                    "Transporte entre ciudades", "Estado y calidad de los datos"]
         section = st.sidebar.radio("Secciones", sections)
         st.sidebar.divider()
         st.sidebar.text(f"Perfil activo · {p.name}")
         st.sidebar.caption("Precios en plata · Horarios UTC · Solo lectura del mercado")
-        if section == sections[0]:
+        if section == "Mi perfil":
             profile_page.render(db)
-        elif section == sections[3]:
+        elif section == "Mercado por ciudad y objeto":
+            market_page.render(db, p)
+        elif section == "Estado y calidad de los datos":
             status_page.render(db, p.max_age_hours)
         else:
-            optimizer_page.render(db, p, transport=section == sections[2])
+            optimizer_page.render(db, p, transport=section == "Transporte entre ciudades")
 
 
 if __name__ == "__main__":
