@@ -1,9 +1,10 @@
 # Analista de mercado de Albion Online · Europa
 
-Entrega acumulada hasta la fase 3 para Windows 10 y 11 de 64 bits.
+Entrega acumulada hasta la fase 4 para Windows 10 y 11 de 64 bits.
 Compara los precios de ocho mercados, guarda su historial en este ordenador y valora lotes de
 refinado, fabricación, mejora de equipo y transporte. No realiza acciones en el juego.
-El oro ya se recoge. Aún no hay señales de inversión, modelos ni chat.
+El panel de oro estima rangos y plazos, contrasta modelos con referencias sencillas
+y simula operaciones tras costes. Si faltan pruebas de ventaja, recomienda **ESPERAR**.
 
 ## Puesta en marcha
 
@@ -29,6 +30,7 @@ python -m pip check
 python -m pytest -q
 python scripts\catalog.py
 python scripts\backfill.py --days 30
+python scripts\backfill.py --gold-only --days 900
 python scripts\collect.py
 .\iniciar_app.bat
 ```
@@ -51,10 +53,23 @@ dependen de la cobertura actual. Abre **Estado y calidad de los datos** para com
 los rangos de fechas y ambos lados de cada mercado. Una valoración vacía es válida
 cuando faltan precios o el perfil excluye los lotes.
 
+Si ya instalaste la fase anterior, cierra el servidor y actualiza las dependencias.
+No necesitas crear otro perfil ni borrar los datos. Desde la raíz del proyecto
+puedes ejecutar las siguientes órdenes en PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.txt
+.\.venv\Scripts\python.exe scripts\backfill.py --gold-only --days 900
+.\.venv\Scripts\python.exe scripts\train.py --horizon 7 --target-pct 2
+.\.venv\Scripts\python.exe scripts\backtest.py --horizon 7 --target-pct 2
+.\iniciar_app.bat
+```
+
 - [Plan, comprobación real y comandos de la fase 0](docs/fase-0.md)
 - [Instalación, recolector, Programador de tareas y errores de Windows](docs/fase-1.md)
 - [Perfil, cálculos, limitaciones y prueba práctica de la fase 2](docs/fase-2.md)
 - [Mercados, gráficos y controles de calidad de la fase 3](docs/fase-3.md)
+- [Oro, resultados medidos y validación de la fase 4](docs/fase-4.md)
 
 ## Uso diario
 
@@ -73,16 +88,20 @@ cuando faltan precios o el perfil excluye los lotes.
 5. En **Transporte entre ciudades** compara un origen y un destino permitidos. Revisa el
    recorrido real y las cantidades disponibles antes de comprar. Una observación antigua
    o una venta escasa pueden invalidar el margen que muestra la tabla.
+6. En **Panel de oro** pulsa **Actualizar oro** y revisa la fecha UTC. Ajusta el horizonte,
+   la subida objetivo y los costes. La pestaña **Objetivo y plazos** muestra lo que sucedió
+   en situaciones comparables. **Validación** y **Simulación con costes** explican la decisión.
+   Solo marca la confirmación si has comprobado las tarifas y el diferencial en el juego.
 
 ## Estructura y privacidad
 
 - `config/settings.yaml` contiene la lista de seguimiento, las reglas y los supuestos.
 - `src/albion_analyst/data` contiene la migración inicial, el cliente y la recogida incremental.
 - `src/albion_analyst/game` reúne normalización de recetas, nombres, valoración y optimización.
-- `src/albion_analyst/analytics` prepara las series por ciudad y detecta anomalías e intervalos vacíos.
+- `src/albion_analyst/analytics` limpia series, mide calidad y evalúa los modelos y la estrategia de oro.
 - `src/albion_analyst/profile` valida y guarda perfiles, separados de la clave local.
-- `src/albion_analyst/ui` contiene las cinco páginas de Streamlit.
-- `scripts` incluye los comandos de catálogo, carga inicial y captura.
+- `src/albion_analyst/ui` contiene las seis páginas de Streamlit.
+- `scripts` incluye los comandos de catálogo, carga inicial, captura, entrenamiento y simulación.
 - `tests` usa bases temporales y respuestas simuladas para las llamadas de red.
 
 Los datos y las credenciales se excluyen del control de versiones y de los ZIP.
@@ -91,8 +110,7 @@ No compartas estos archivos. La aplicación no solicita contraseñas de Albion.
 
 ## Qué queda pendiente
 
-La fase 4 evaluará
-modelos de oro y costes mediante validación temporal. La fase 5 abordará intervalos
+La fase 5 abordará intervalos
 por objeto y tiempo hasta objetivos. La fase 6 añadirá el asistente de solo lectura y
-la fase 7 revisará instalación y límites. No hay entrenamiento que ejecutar todavía.
+la fase 7 revisará instalación y límites.
 Los resultados del optimizador son escenarios condicionales. No garantizan beneficios.

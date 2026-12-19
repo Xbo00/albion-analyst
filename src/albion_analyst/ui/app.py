@@ -18,7 +18,7 @@ def main() -> None:
         st.sidebar.title("Albion · Europa")
         st.sidebar.caption("Mercado colaborativo en plata")
         p = get_active(db)
-        sections = ["Mi perfil", "Mercado por ciudad y objeto", "Optimizador de producción",
+        sections = ["Mi perfil", "Panel de oro", "Mercado por ciudad y objeto", "Optimizador de producción",
                     "Transporte entre ciudades", "Estado y calidad de los datos"]
         section = st.sidebar.radio("Secciones", sections)
         st.sidebar.divider()
@@ -26,6 +26,9 @@ def main() -> None:
         st.sidebar.caption("Precios en plata · Horarios UTC · Solo lectura del mercado")
         if section == "Mi perfil":
             profile_page.render(db)
+        elif section == "Panel de oro":
+            from albion_analyst.ui import gold_page
+            gold_page.render(db, p)
         elif section == "Mercado por ciudad y objeto":
             market_page.render(db, p)
         elif section == "Estado y calidad de los datos":

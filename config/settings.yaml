@@ -143,3 +143,42 @@ quality:
   regime_points: 3
   regime_factor: 1.25
   max_inner_gap_days: 3
+
+# Oro europeo. Verificar las tarifas en la confirmación del juego y con el
+# parche actual. Las tasas y el diferencial son fracciones de un escenario.
+gold:
+  download_days: 900
+  target_pct: 2.0
+  costs:
+    buy_rate: 0.0
+    sell_rate: 0.0
+    fee: 10.0
+    spread: 0.002
+  # Umbrales de prudencia del analista, sin carácter oficial.
+  decision:
+    min_edge: 0.005
+    confidence: 0.65
+    min_periods: 20
+    min_trades: 6
+    max_age_hours: 6
+    min_coverage: 0.90
+  quality:
+    max_hourly_factor: 1.5
+    min_hours_day: 18
+    close_age_hours: 3
+    min_analogs: 30
+  validation:
+    min_train: 180
+    min_selection: 90
+    min_test: 90
+    test_fraction: 0.30
+    fold_days: 60
+    bootstrap_samples: 2000
+  models:
+    seed: 42
+    ridge_alpha: 20.0
+    iterations: 60
+    learning_rate: 0.06
+    max_leaves: 7
+    min_leaf: 20
+    calibration_bins: 10

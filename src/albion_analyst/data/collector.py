@@ -14,6 +14,7 @@ from albion_analyst.config import DATA, SETTINGS
 from albion_analyst.data.api_client import APIError
 from albion_analyst.data.backfill import LOG, Scope, backfill, ingestion, load_history, timestamp
 from albion_analyst.data.db import connect, utc_now
+from albion_analyst.data.gold import backfill_gold
 
 
 def _quote(row: dict[str, Any], field: str) -> tuple[int | None, str | None]:
@@ -107,11 +108,21 @@ def cli(*, historical: bool = False) -> int:
     parser.add_argument("--cities", nargs="+", choices=SETTINGS["cities"], help="Ciudades a consultar.")
     parser.add_argument("--qualities", nargs="+", type=int, choices=range(1, 6), help="Calidades.")
     if historical:
-        parser.add_argument("--days", type=int, default=30, help="Dias naturales UTC, incluido hoy.")
+        parser.add_argument("--days", type=int, help="Dias naturales UTC, incluido hoy.")
+        parser.add_argument("--gold-only", action="store_true", help="Descargar solo el historial del oro.")
     args = vars(parser.parse_args())
+    gold_only = args.pop("gold_only", False)
+    if gold_only and any(args[key] for key in ("items", "cities", "qualities")):
+        parser.error("--gold-only no admite filtros de objetos, ciudades o calidades.")
     try:
         with closing(connect()) as conn:
-            counts = backfill(conn, **args) if historical else collect(conn, **args)
+            if gold_only:
+                days = args["days"] if args["days"] is not None else SETTINGS["gold"]["download_days"]
+                counts = {"gold_history": backfill_gold(conn, days)}
+            else:
+                if historical and args["days"] is None:
+                    args["days"] = 30
+                counts = backfill(conn, **args) if historical else collect(conn, **args)
         print("Filas procesadas (incluye actualizaciones y duplicados):")
         for key, n in counts.items():
             print(f"  {key}: {n}")

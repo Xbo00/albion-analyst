@@ -14,7 +14,7 @@ def test_app_navigation(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(storage, "ENV_FILE", tmp_path / ".env")
     app = ROOT / "src" / "albion_analyst" / "ui" / "app.py"
     page = AppTest.from_file(str(app), default_timeout=20).run()
-    assert not page.exception and len(page.sidebar.radio[0].options) == 5
+    assert not page.exception and len(page.sidebar.radio[0].options) == 6
     for name in page.sidebar.radio[0].options[1:]:
         page.sidebar.radio[0].set_value(name).run()
         assert not page.exception and not page.error

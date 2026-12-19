@@ -16,7 +16,7 @@ No se añaden dependencias ni se cambia el esquema de la base de datos.
 .\iniciar_app.bat
 ```
 
-Comprueba que se superan las pruebas y que aparecen cinco secciones en la barra lateral.
+Comprueba que se superan las pruebas y que aparece la sección de mercado en la barra lateral.
 En **Mercado por ciudad y objeto**, prueba estas consultas.
 
 1. Deja vacío el buscador y selecciona **T4_LEATHER** en el seguimiento. Elige una ciudad,
@@ -124,4 +124,4 @@ observación no genera una nueva orden. El gráfico agrupa por lado, fecha de ob
 
 Los datos brutos permanecen en SQLite. El análisis es descriptivo y no mide la rentabilidad
 futura. El historial agregado puede revisarse con nuevas descargas y no conserva todas las
-versiones de un período. La siguiente fase abordará la validación temporal del oro.
+versiones de un período. La [fase 4](fase-4.md) aborda la validación temporal del oro.
